@@ -1,0 +1,56 @@
+<div>
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">My Todos</h1>
+
+  <!-- Add todo -->
+  <div class="flex gap-2 mb-6">
+    <input
+      type="text"
+      [ngModel]="newTodo()"
+      (ngModelChange)="newTodo.set($event)"
+      (keydown)="onKeydown($event)"
+      placeholder="What needs to be done?"
+      class="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-hidden"
+    />
+    <button
+      (click)="addTodo()"
+      class="bg-indigo-600 text-white rounded-lg px-6 py-2.5 hover:bg-indigo-700 transition-colors font-medium"
+    >
+      Add
+    </button>
+  </div>
+
+  <!-- Todo list -->
+  @if (!electricService.isConnected() && todos().length === 0) {
+    <p class="text-gray-400 text-sm">Connecting...</p>
+  } @else if (todos().length === 0) {
+    <p class="text-gray-400 text-sm text-center py-8">No todos yet. Add one above!</p>
+  } @else {
+    <ul class="flex flex-col gap-2">
+      @for (todo of todos(); track todo.id) {
+        <li class="flex items-center gap-3 bg-white rounded-xl shadow-sm border border-gray-200 px-4 py-3">
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo)"
+            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          />
+          <span
+            class="flex-1 text-gray-900"
+            [class.line-through]="todo.completed"
+            [class.text-gray-400]="todo.completed"
+          >
+            {{ todo.title }}
+          </span>
+          <button
+            (click)="deleteTodo(todo.id)"
+            class="text-gray-400 hover:text-red-500 transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>
